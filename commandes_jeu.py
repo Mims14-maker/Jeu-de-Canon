@@ -85,7 +85,15 @@ class CommandesJeu:
         # TODO: À compléter
         # - Ajouter le bouton permettant d'afficher le classement (Top 10).
         # - Lorsqu'on clique sur ce bouton, la méthode `self.jeu.classement.afficher` devra être appelée.
-
+        self.afficher_classement_button = tk.Button(
+            self.commandes_frame,
+            text="Afficher classement",
+            font=("Helvetica", 12),
+            command=self.jeu.classement.afficher,
+            fg="#1F2937",
+        )
+        self.afficher_classement_button.pack(
+            side=tk.LEFT, padx=20, pady=5)
         self.afficher_classement_button.pack(
          side=tk.LEFT, padx=20, pady=5)
 

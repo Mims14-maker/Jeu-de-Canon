@@ -184,6 +184,8 @@ class JeuDeCanon:
         # TODO: À compléter
         # Aide:
         # - Se documenter sur la méthode `create_text` disponible pour les objets Canvas
+        if self.canvas.delete:
+            self.message_touche=tk.CENTER(self.fenetre_racine,text="TOUCHÉ!")
 
     def effacer_message_touche(self):
         """Efface le message touché s'il existe."""
@@ -265,6 +267,7 @@ class JeuDeCanon:
         # Aide:
         #   - Pensez à utiliser messagebox
         #   - Pensez à utiliser la méthode `self.classement.enregistrer_score`
+        self.fenetre_parente=tk.messagebox.(title="Soumission de score")
 
     def demarrer_nouveau_jeu(self):
         """Démarre un nouveau jeu."""

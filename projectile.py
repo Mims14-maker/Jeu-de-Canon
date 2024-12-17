@@ -27,7 +27,15 @@ class Projectile:
             y (float): La position y initiale du projectile.
         """
         # TODO: À compléter
-
+        self.canvas = canvas
+        self.angle = angle
+        self.puissance = puissance
+        self.x = x
+        self.y = y
+        self.identifiant = self.canvas.create_oval(self.x, self.y, self.x, self.y, fill="#1E90FF", outline="")
+        self.vx = self.puissance * math.cos(
+            math.radians(self.angle))
+        self.vy = -self.puissance * math.sin(math.radians(self.angle))
     def creer_projectile(self):
         """Crée le projectile sur la toile."""
         self.identifiant = self.canvas.create_oval(

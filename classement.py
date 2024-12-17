@@ -17,9 +17,10 @@ class Classement:
             nom_fichier (str): Le nom du fichier où les scores sont sauvegardés. Par défaut "classement.txt".
         """
         self.nom_fichier = nom_fichier
-        self.scores = self.charger_scores()
+        self.scores = self.charger_scores
         self.fenetre_classement = None
 
+    @property
     def charger_scores(self):
         """Charge les scores à partir du fichier de classement.
 
@@ -49,6 +50,20 @@ class Classement:
             [('John', 100), ('Bob', 50), ('Alice', 30), ('Charlie', 10), ('Eve', 0)]
         """
         # TODO: À compléter
+        classement=[]
+        with open (self.nom_fichier, 'r') as fichier:
+             for ligne in fichier:
+                  if ligne:
+                        ligne=ligne.strip().split(",")
+                        couple=(ligne[0],int(ligne[1]))
+                  classement.append(couple)
+
+             longueur_liste=len(classement)
+             for i in range(longueur_liste):
+                  for j in range(0, longueur_liste-i-1):
+                      if classement[j][1]< classement[j+1][1]:
+                          classement[j],classement[j+1]=classement[j+1],classement[j]
+        return classement
 
     def enregistrer_score(self, nom, score):
         """Enregistre un nouveau score dans le classement.
@@ -88,4 +103,15 @@ class Classement:
         #  - Si oui, afficher les numéros de classement (1., 2., 3., etc.), les noms et les scores
         #  - Si aucun score n'est enregistré, afficher un message par défaut
         #    (Ex: -- Aucun score enregistré pour l'instant --)
+
+        classement=self.charger_scores
+        if classement:
+            for i in range(10):
+                 tk.Label(self.fenetre_classement,text=f"{i+1}. {classement[i][0]}: {classement[i][1]}",
+                          font=("Helvetica", 16),
+                 ).pack(anchor=tk.W, padx=10, pady=10)
+        else:
+            tk.Label(self.fenetre_classement, text="--Aucun score enregistré pour l'instant--",
+                     font=("Helvetica", 16),
+                     ).pack(anchor=tk.N, padx=10, pady=10)
 

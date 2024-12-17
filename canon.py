@@ -48,3 +48,5 @@ class Canon:
         # TODO: À compléter
         # Aide:
         # - Voir comment le baril du canon est créé au niveau de la méthode `creer` définie plus haut.
+        self.angle = angle
+        self.creer()

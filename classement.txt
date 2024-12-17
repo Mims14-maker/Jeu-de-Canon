@@ -1,0 +1,14 @@
+Suzie,40
+Catherine,20
+Aurelie,20
+Nicky,10
+Honoré,0
+Natasha,20
+Kathleen,30
+Wilfried,50
+Noémie,30
+Fleur,100
+Mélanie,40
+Tristounette,20
+Nathan,0
+Jonny,30
