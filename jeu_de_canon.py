@@ -1,10 +1,14 @@
 import tkinter as tk
+from tkinter import messagebox
+
 from canon import Canon
 from cible import Cible
 from commandes_jeu import CommandesJeu
 from classement import Classement
+from configuration import ANGLE_MIN, ANGLE_MAX, PUISSANCE_MIN, PUISSANCE_MAX
 from projectile import Projectile
 from statut_jeu import StatutJeu
+from exceptions import PuissanceInvalideError, AngleInvalideError
 
 
 class JeuDeCanon:
@@ -116,76 +120,96 @@ class JeuDeCanon:
         # self.puissance = float(
         #     self.commandes.puissance_entry.get()
         # )  # Récupération de la puissance depuis l'entrée utilisateur
+        try:
 
-        self.canon.mettre_a_jour(self.angle)
+            # Récupération de l'angle depuis l'entrée utilisateur
+            self.angle = float(self.commandes.angle_entry.get())
 
-        if self.projectile:
-            self.canvas.delete(
-                self.projectile.identifiant
-            )  # Suppression du projectile précédent s'il existe
+            # Récupération de la puissance depuis l'entrée utilisateu
+            self.puissance = float(self.commandes.puissance_entry.get())
+            if not (ANGLE_MIN< self.angle <ANGLE_MAX):
+                raise AngleInvalideError("l'angle est invalide")
+            if not (PUISSANCE_MIN < self.puissance < PUISSANCE_MAX):
+                raise PuissanceInvalideError("la puissance est invalide")
 
-        self.projectile = Projectile(self.canvas, self.angle, self.puissance)
+            self.canon.mettre_a_jour(self.angle)
 
-        self.commandes.tirer_button.config(
-            state=tk.DISABLED
-        )  # Désactivation du bouton tirer pendant l'animation
-
-        continuer_animation = True  # Indicateur pour contrôler la boucle
-
-        # Boucle pour animer le mouvement du projectile
-        while continuer_animation:
-            x, y = self.projectile.animer()
-
-            self.fenetre_racine.update()  # Mettre à jour l'interface graphique pour chaque étape de l'animation
-
-            # Si la cible est manquée
-            if x > 800 or y > 600 or x < 0 or y < 0:
+            if self.projectile:
                 self.canvas.delete(
                     self.projectile.identifiant
-                )  # Retirer le projectile de la toile
-                self.projectile = None
-                self.tentatives_restantes -= 1
-                self.statut.mettre_a_jour_tentatives_restantes(
-                    self.tentatives_restantes
-                )
-                if self.tentatives_restantes == 0:
-                    self.terminer("Fin du Jeu")
-                else:
+                )  # Suppression du projectile précédent s'il existe
+
+            self.projectile = Projectile(self.canvas, self.angle, self.puissance)
+
+            self.commandes.tirer_button.config(
+                state=tk.DISABLED
+            )  # Désactivation du bouton tirer pendant l'animation
+
+            continuer_animation = True  # Indicateur pour contrôler la boucle
+
+            # Boucle pour animer le mouvement du projectile
+            while continuer_animation:
+                x, y = self.projectile.animer()
+
+                self.fenetre_racine.update()  # Mettre à jour l'interface graphique pour chaque étape de l'animation
+
+                # Si la cible est manquée
+                if x > 800 or y > 600 or x < 0 or y < 0:
+                    self.canvas.delete(
+                        self.projectile.identifiant
+                    )  # Retirer le projectile de la toile
+                    self.projectile = None
+                    self.tentatives_restantes -= 1
+                    self.statut.mettre_a_jour_tentatives_restantes(
+                        self.tentatives_restantes
+                    )
+                    if self.tentatives_restantes == 0:
+                        self.terminer("Fin du Jeu")
+                    else:
+                        self.commandes.tirer_button.config(
+                            state=tk.NORMAL
+                        )  # Réactivation du bouton tirer
+
+                    continuer_animation = False  # Arrêter la boucle
+
+                elif self.cible.est_touchee(self.projectile):
+                    self.score += 10  # Augmenter le score
+                    self.statut.mettre_a_jour_score(self.score)
+                    self.canvas.delete(
+                        self.cible.identifiant
+                    )  # Suppression de la cible touchée de la toile
+                    self.canvas.delete(
+                        self.projectile.identifiant
+                    )  # Suppression du projectile de la toile
+                    self.projectile = None
+                    self.afficher_message_touche()
+                    self.commandes.niveau_suivant_button.pack(
+                        side=tk.BOTTOM, pady=10
+                    )  # Affichage du bouton pour passer au niveau suivant
                     self.commandes.tirer_button.config(
-                        state=tk.NORMAL
-                    )  # Réactivation du bouton tirer
+                        state=tk.DISABLED
+                    )  # Désactivation du bouton tirer
 
-                continuer_animation = False  # Arrêter la boucle
+                    continuer_animation = False  # Arrêter la boucle
+                else:
+                     self.canvas.after(10)
 
-            elif self.cible.est_touchee(self.projectile):
-                self.score += 10  # Augmenter le score
-                self.statut.mettre_a_jour_score(self.score)
-                self.canvas.delete(
-                    self.cible.identifiant
-                )  # Suppression de la cible touchée de la toile
-                self.canvas.delete(
-                    self.projectile.identifiant
-                )  # Suppression du projectile de la toile
-                self.projectile = None
-                self.afficher_message_touche()
-                self.commandes.niveau_suivant_button.pack(
-                    side=tk.BOTTOM, pady=10
-                )  # Affichage du bouton pour passer au niveau suivant
-                self.commandes.tirer_button.config(
-                    state=tk.DISABLED
-                )  # Désactivation du bouton tirer
-
-                continuer_animation = False  # Arrêter la boucle
-            else:
-                self.canvas.after(10)
-
+        except AngleInvalideError:
+            messagebox.showerror("erreur", "angle invalide.")
+        except PuissanceInvalideError:
+            messagebox.showerror("erreur", "puissance invalide.")
+        except ValueError:
+            messagebox.showerror("erreur", "l'angle ou la puissance est invalide.")
     def afficher_message_touche(self):
         """Affiche le message lorsque la cible est touchée."""
         # TODO: À compléter
         # Aide:
         # - Se documenter sur la méthode `create_text` disponible pour les objets Canvas
-        if self.canvas.delete:
-            self.message_touche=tk.CENTER(self.fenetre_racine,text="TOUCHÉ!")
+        self.message_touche = self.canvas.create_text(
+                400, 300, text=" TOUCHÉE !", font=("Arial Bold", 35), fill="green"
+            )
+
+
 
     def effacer_message_touche(self):
         """Efface le message touché s'il existe."""
@@ -267,7 +291,13 @@ class JeuDeCanon:
         # Aide:
         #   - Pensez à utiliser messagebox
         #   - Pensez à utiliser la méthode `self.classement.enregistrer_score`
-        self.fenetre_parente=tk.messagebox.(title="Soumission de score")
+        if not nom.strip() :
+            messagebox.showerror("Erreur", "Le nom ne peut etre vide.")
+        else:
+            self.classement.enregistrer_score(nom,self.score)
+            messagebox.showinfo("Succès", f"Le score de {nom} ({self.score}) a été ajouté au classement. ")
+            fenetre_parente.quit()
+
 
     def demarrer_nouveau_jeu(self):
         """Démarre un nouveau jeu."""

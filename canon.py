@@ -49,4 +49,13 @@ class Canon:
         # Aide:
         # - Voir comment le baril du canon est créé au niveau de la méthode `creer` définie plus haut.
         self.angle = angle
-        self.creer()
+        self.canvas.delete(self.baril_du_canon)
+        self.baril_du_canon = self.canvas.create_line(
+            75,
+            575,
+            75 + 50 * math.cos(math.radians(self.angle)),
+            575 - 50 * math.sin(math.radians(self.angle)),
+            width=8,
+            fill="#E0E7FF",
+            dash=(4, 2),
+        )

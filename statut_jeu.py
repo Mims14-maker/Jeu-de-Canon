@@ -66,6 +66,9 @@ class StatutJeu:
             score (int): Le nouveau score à afficher.
         """
         # TODO: À compléter
+        self.score = score
+        self.score_label.config(text=f"Score: {self.score}")
+
 
     def mettre_a_jour_tentatives_restantes(self, tentatives):
         """Met à jour l'étiquette des tentatives restantes.
@@ -74,6 +77,9 @@ class StatutJeu:
             tentatives (int): Le nombre de tentatives restantes à afficher.
         """
         # TODO: À compléter
+        self.tentatives_restantes = tentatives
+        self.tentatives_restantes_label.config(text=f"Tenntatives restantes: {self.tentatives_restantes}")
+
 
     def mettre_a_jour_niveau(self, niveau):
         """Met à jour l'étiquette du niveau.
@@ -82,3 +88,5 @@ class StatutJeu:
             niveau (int): Le nouveau niveau à afficher.
         """
         # TODO: À compléter
+        self.niveau = niveau
+        self.niveau_label.config(text=f"Niveau: {self.niveau}")

@@ -51,18 +51,21 @@ class Classement:
         """
         # TODO: À compléter
         classement=[]
-        with open (self.nom_fichier, 'r') as fichier:
-             for ligne in fichier:
-                  if ligne:
-                        ligne=ligne.strip().split(",")
-                        couple=(ligne[0],int(ligne[1]))
-                  classement.append(couple)
+        try:
+            with open (self.nom_fichier, 'r') as fichier:
+                 for ligne in fichier:
+                      if ligne:
+                           ligne=ligne.strip().split(",")
+                           couple=(ligne[0],int(ligne[1]))
+                      classement.append(couple)
 
-             longueur_liste=len(classement)
-             for i in range(longueur_liste):
-                  for j in range(0, longueur_liste-i-1):
-                      if classement[j][1]< classement[j+1][1]:
-                          classement[j],classement[j+1]=classement[j+1],classement[j]
+                 longueur_liste=len(classement)
+                 for i in range(longueur_liste):
+                     for j in range(0, longueur_liste-i-1):
+                          if classement[j][1]< classement[j+1][1]:
+                              classement[j],classement[j+1]=classement[j+1],classement[j]
+        except FileNotFoundError:
+            print("Ce fichier n'existe pas.")
         return classement
 
     def enregistrer_score(self, nom, score):

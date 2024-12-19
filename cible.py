@@ -1,3 +1,4 @@
+import math
 import random
 
 
@@ -18,6 +19,11 @@ class Cible:
             canvas (tk.Canvas): La toile où la cible sera dessinée.
         """
         # TODO: À compléter
+        self.x=0
+        self.y=0
+        self.canvas = canvas
+        self.identifiant = None
+        self.creer_nouvelle_cible()
 
     def creer_nouvelle_cible(self):
         """Crée une nouvelle cible à une position aléatoire sur la toile."""
@@ -26,6 +32,9 @@ class Cible:
         # - x (une valeur entière aléatoire entre 400 et 750)
         # - y (une valeur entière aléatoire entre 50 et 550)
         # - Se documenter sur la méthode `create_oval` disponible pour les objets Canvas
+        self.x = (random.randint(400, 750))
+        self.y = (random.randint(50, 550))
+        self.identifiant = self.canvas.create_oval(self.x, self.y, self.x + 20, self.y + 20, fill="red")
 
     def est_touchee(self, projectile):
         """Vérifie si la cible est touchée par un projectile aux coordonnées données.
@@ -41,3 +50,5 @@ class Cible:
             bool: True si le projectile touche la cible, False sinon.
         """
         # TODO: À compléter
+        distance= math.sqrt((self.x - projectile.x) * 2 + (self.y - projectile.y)* 2)
+        return distance <10
