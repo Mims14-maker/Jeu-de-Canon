@@ -1,5 +1,5 @@
 Numéro d'équipe :18
-Lien vers le dépôt GitHub PRIVÉ de votre TP :
+Lien vers le dépôt GitHub PRIVÉ de votre TP : https://github.com/Mims14-maker/IFT-1004-TP3-A24.git
 Avez-vous invité les correcteurs comme collaborateurs à votre dépôt GitHub (Oui/Non) :Oui
 
 Étudiant 1 :
